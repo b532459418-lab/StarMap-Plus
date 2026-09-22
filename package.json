@@ -1,0 +1,62 @@
+{
+  "name": "@starmap/plus",
+  "version": "0.1.0",
+  "description": "Source-available advanced features for StarMap, the local-first personal world graph.",
+  "license": "SEE LICENSE IN LICENSE.md",
+  "author": "Jiaxin Yang",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/b532459418-lab/StarMap-Plus.git"
+  },
+  "homepage": "https://github.com/b532459418-lab/StarMap-Plus#readme",
+  "private": true,
+  "type": "module",
+  "files": [
+    "dist",
+    "LICENSE.md",
+    "NOTICE.md",
+    "COMMERCIAL.md",
+    "README.md"
+  ],
+  "exports": {
+    ".": {
+      "import": "./dist/starmap-plus.js"
+    }
+  },
+  "scripts": {
+    "dev": "vite --host 127.0.0.1 --port 5175 --strictPort",
+    "typecheck": "tsc --noEmit",
+    "build": "npm run typecheck && vite build",
+    "lint": "eslint src vite.config.ts",
+    "test": "node --test \"src/**/*.test.ts\"",
+    "preview": "vite preview --host 127.0.0.1 --port 5175 --strictPort"
+  },
+  "peerDependencies": {
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0"
+  },
+  "peerDependenciesMeta": {
+    "react": {
+      "optional": true
+    },
+    "react-dom": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@types/node": "^24.12.3",
+    "@types/react": "^19.2.14",
+    "@types/react-dom": "^19.2.3",
+    "@vitejs/plugin-react": "^6.0.1",
+    "eslint": "^10.3.0",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "eslint-plugin-react-refresh": "^0.5.2",
+    "globals": "^17.6.0",
+    "react": "^19.2.6",
+    "react-dom": "^19.2.6",
+    "typescript": "~6.0.2",
+    "typescript-eslint": "^8.59.2",
+    "vite": "^8.0.12"
+  }
+}
