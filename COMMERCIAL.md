@@ -24,23 +24,20 @@ Without asking anyone, you may:
 Example: a design studio installs StarMap Plus to organize its project sites
 and lets its employees use it. That is permitted.
 
-## When you need a commercial license
+## Commercial licensing and OEM inquiries
 
-The one thing Perimeter forbids is offering a product that competes with
-StarMap Plus. A product competes if you use this software to market it as a
-substitute for the functionality or value of StarMap Plus, regardless of how it
-is built, deployed, priced, or named. The license text lists examples: exposing
-the functionality through a service, library, or plug-in; porting it to another
-platform or language; or giving it away for free all still count.
+Perimeter's competition rule applies to providing others with a product that
+competes with StarMap Plus. A product competes if you use this software to
+market it as a substitute for the functionality or value of StarMap Plus,
+regardless of how it is built, deployed, priced, or named. This can include
+offering the functionality through a service, library, or plug-in, porting it to
+another platform or language, or giving it away for free.
 
-A separate commercial license is needed for uses such as:
-
-- offering StarMap Plus, or a modified or rebranded version of it, to others as
-  a hosted service, app, or download that substitutes for it;
-- OEM or white-label distribution;
-- bundling it as a core part of another commercial product you sell;
-- sublicensing it to third parties, which Perimeter does not allow at all;
-- any other use that Perimeter does not permit and that you want to do anyway.
+A separate license can cover providing a product that substitutes for StarMap
+Plus, or rights such as sublicensing and use of the StarMap name or logo. For
+OEM, white-label, or bundled delivery, describe how the customer receives and
+uses the product so we can confirm which rights you need. Distribution permitted
+by Perimeter follows its notice requirements.
 
 Example: a company forks StarMap Plus, calls it "MyWorldMap", and sells
 subscriptions. That competes with the software and requires a commercial
@@ -48,21 +45,28 @@ license.
 
 ## What a commercial license can include
 
-Commercial terms are agreed case by case and can cover:
+Commercial terms and pricing are agreed by project. A quote can cover the
+following rights and services.
 
-- a license to the uses listed above, for a named product or organization;
+- a license for a named organization and product, with deployment,
+  distribution, and sublicensing rights spelled out;
 - rights to the StarMap name or logo, which are otherwise reserved
   (see [TRADEMARK.md](TRADEMARK.md));
 - support, updates, or custom development;
 - indemnity or warranty terms that the public license does not provide.
 
+Deployment, maintenance, and custom development can also be quoted for
+organizations using Plus under Perimeter. StarMap Cloud hosting and sync are
+quoted separately when they are part of the project.
+
 ## How to ask
 
 Open an issue in this repository titled "Commercial license inquiry", or
 contact the licensor, Jiaxin Yang, through the GitHub profile
-[b532459418-lab](https://github.com/b532459418-lab). Describe your product,
-how it uses StarMap Plus, and how it is distributed. You will get a reply with
-next steps.
+[b532459418-lab](https://github.com/b532459418-lab). Describe your organization,
+product, how you plan to deliver it to customers, and any branding, sublicense,
+update, or support needs. We will use those details to confirm the rights and
+price for your project.
 
 ## Not legal advice
 
