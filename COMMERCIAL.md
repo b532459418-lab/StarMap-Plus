@@ -1,3 +1,5 @@
+<p align="center"><b>English</b> · <a href="COMMERCIAL.zh.md">简体中文</a></p>
+
 # Commercial licensing
 
 StarMap Plus is offered under the
@@ -24,7 +26,9 @@ Without asking anyone, you may:
 Example: a design studio installs StarMap Plus to organize its project sites
 and lets its employees use it. That is permitted.
 
-## Commercial licensing and OEM inquiries
+#<p align="center"><b>English</b> · <a href="COMMERCIAL.zh.md">简体中文</a></p>
+
+# Commercial licensing and OEM inquiries
 
 Perimeter's competition rule applies to providing others with a product that
 competes with StarMap Plus. A product competes if you use this software to
@@ -61,12 +65,14 @@ quoted separately when they are part of the project.
 
 ## How to ask
 
-Open an issue in this repository titled "Commercial license inquiry", or
+Use the structured [**Commercial / OEM License Inquiry form**](https://github.com/b532459418-lab/StarMap-Plus/issues/new?template=commercial-license-inquiry.yml)
+in this repository (or the built-in self-check generator in `@starmap/plus`), or
 contact the licensor, Jiaxin Yang, through the GitHub profile
 [b532459418-lab](https://github.com/b532459418-lab). Describe your organization,
 product, how you plan to deliver it to customers, and any branding, sublicense,
-update, or support needs. We will use those details to confirm the rights and
-price for your project.
+update, or support needs (and note separately if you also require StarMap Cloud
+hosting). We will use those details to confirm the rights and price for your
+project.
 
 ## Not legal advice
 

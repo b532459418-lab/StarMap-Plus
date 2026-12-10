@@ -7,6 +7,8 @@
 import { useMemo, useRef, useState } from 'react'
 
 import type {
+  CommercialInquiryInput,
+  CommercialInquiryResult,
   CustomLayerSchemaController,
   PlusDisposable,
   PlusHost,
@@ -20,6 +22,7 @@ import {
   CUSTOM_LAYERS_SERVICE_ID,
   PLUS_VERSION,
   WORLD_GRAPH_LOOP_SERVICE_ID,
+  createCommercialInquirySubmission,
   createPlusRegistry,
   customLayersSchemaExtension,
   helloExtension,
@@ -154,6 +157,29 @@ export function App() {
   const [viewerRole, setViewerRole] = useState<PlusShareViewerRole>('owner')
   const [searchText, setSearchText] = useState('')
   const [tick, setTick] = useState(0)
+  const [inquiryInput, setInquiryInput] = useState<CommercialInquiryInput>({
+    organizationName: 'Nordic Field Studio',
+    contactName: 'Alex Chen',
+    contactEmail: 'alex@nordic-field.example',
+    region: 'EU / Global',
+    productName: 'FieldAtlas OEM',
+    productSummary: 'Bundled 3D spatial workspace delivered to enterprise design clients.',
+    deliveryAudience: 'named_enterprise_clients',
+    deliveryModel: 'desktop_bundle',
+    flags: {
+      distributesToThirdParties: true,
+      competesWithPlus: false,
+      whiteLabelOrOem: true,
+      needsSublicense: false,
+      needsTrademarkRights: false,
+      retainsPerimeterNotice: true,
+    },
+    brandingNeed: 'white_label_own_brand',
+    supportNeed: 'business_sla',
+    estimatedUsers: 200,
+    needsCloudHosting: false,
+  })
+  const [inquiryResult, setInquiryResult] = useState<CommercialInquiryResult | null>(null)
 
   const host: PlusHost = useMemo(
     () => ({
@@ -388,6 +414,59 @@ export function App() {
           </pre>
         </section>
       )}
+
+      <section style={styles.card} aria-label="commercial licensing inquiry">
+        <h2 style={{ marginTop: 0 }}>Commercial / OEM Licensing Self-Check &amp; Inquiry</h2>
+        <div style={{ marginBottom: 10 }}>
+          <input
+            style={styles.input}
+            placeholder="Organization"
+            value={inquiryInput.organizationName}
+            onChange={(e) => setInquiryInput({ ...inquiryInput, organizationName: e.target.value })}
+          />
+          <input
+            style={styles.input}
+            placeholder="Contact Email"
+            value={inquiryInput.contactEmail}
+            onChange={(e) => setInquiryInput({ ...inquiryInput, contactEmail: e.target.value })}
+          />
+          <label style={{ marginRight: 10 }}>
+            <input
+              type="checkbox"
+              checked={inquiryInput.flags.whiteLabelOrOem}
+              onChange={(e) =>
+                setInquiryInput({
+                  ...inquiryInput,
+                  flags: { ...inquiryInput.flags, whiteLabelOrOem: e.target.checked },
+                })
+              }
+            />{' '}
+            OEM / White-label
+          </label>
+          <label style={{ marginRight: 10 }}>
+            <input
+              type="checkbox"
+              checked={inquiryInput.needsCloudHosting}
+              onChange={(e) => setInquiryInput({ ...inquiryInput, needsCloudHosting: e.target.checked })}
+            />{' '}
+            Cloud Hosting (Separate Quote)
+          </label>
+          <button
+            type="button"
+            style={styles.button}
+            onClick={() => setInquiryResult(createCommercialInquirySubmission(inquiryInput, { locale }))}
+          >
+            Generate Project Inquiry
+          </button>
+        </div>
+        {inquiryResult && (
+          <pre style={styles.log}>
+            {inquiryResult.ok
+              ? inquiryResult.submission.markdownSummary
+              : JSON.stringify(inquiryResult.issues, null, 2)}
+          </pre>
+        )}
+      </section>
     </main>
   )
 }

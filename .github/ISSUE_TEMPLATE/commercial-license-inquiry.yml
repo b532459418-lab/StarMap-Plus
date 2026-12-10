@@ -1,0 +1,71 @@
+name: Commercial / OEM License Inquiry
+description: Request a project-specific commercial license, OEM/white-label agreement, or SLA support quote for StarMap Plus.
+title: "Commercial license inquiry: [Organization] - [Product]"
+labels: ["commercial-inquiry"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Use this form to request a commercial or OEM license quote for **StarMap Plus** (PolyForm Perimeter 1.0.1).
+        - **Internal organizational use** and **non-competing distribution with LICENSE.md + NOTICE.md** are already permitted free of charge under PolyForm Perimeter 1.0.1 (see `COMMERCIAL.md` / `COMMERCIAL.zh.md`).
+        - **StarMap Cloud hosting and sync** are always quoted separately from StarMap Plus software licensing.
+
+  - type: input
+    id: organization
+    attributes:
+      label: Organization & Operating Region
+      description: Company or organization name and primary country/region of operation.
+      placeholder: "Acme Spatial Labs (EU / US)"
+    validations:
+      required: true
+
+  - type: input
+    id: contact
+    attributes:
+      label: Primary Contact
+      description: Name and business email (or preferred reply channel).
+      placeholder: "Jane Doe <jane@acme.example>"
+    validations:
+      required: true
+
+  - type: textarea
+    id: product
+    attributes:
+      label: Product & Delivery Overview
+      description: Describe your product, target customers/delivery audience, and how customers receive or access StarMap Plus (desktop bundle, SaaS, SDK/plugin, OEM appliance, or internal deployment).
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: rights
+    attributes:
+      label: Rights & Scope Needed
+      description: Select every right or scenario that applies to your project.
+      options:
+        - label: Internal organizational use only (looking for deployment/SLA/custom dev quote)
+        - label: Non-competing distribution with LICENSE.md & NOTICE.md preserved
+        - label: Competing product / commercial substitute waiver
+        - label: White-label / OEM bundled delivery
+        - label: Third-party / reseller sublicensing rights
+        - label: StarMap name or logo usage rights (TRADEMARK.md)
+
+  - type: dropdown
+    id: support
+    attributes:
+      label: Updates, Maintenance & Support Tier
+      options:
+        - Self-supported (license only)
+        - Scheduled updates & security patches
+        - Business SLA support & deployment guidance
+        - Custom development & integration
+    validations:
+      required: true
+
+  - type: textarea
+    id: cloud_hosting
+    attributes:
+      label: StarMap Cloud Hosting & Sync (Quoted Separately)
+      description: Leave blank if you only need local/self-hosted StarMap Plus. If you also need managed StarMap Cloud hosting/sync (outside Mainland China), describe seat count and residency needs here.
+      placeholder: "Not needed / Or: 2,000 seats in EU-West"
+    validations:
+      required: false
