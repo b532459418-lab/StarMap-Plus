@@ -22,6 +22,7 @@ export type PlusCapability =
   | 'search.semantic'
   | 'recommendation'
   | 'visualization.advanced'
+  | 'schema.custom_layers'
 
 /** Returned by `activate`; called when the host deactivates the extension. */
 export type PlusDisposable = () => void

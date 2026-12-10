@@ -11,6 +11,7 @@ export type {
   PlusAnchor,
   PlusAnchorKind,
   PlusAnchorPrecision,
+  PlusCustomLayerStorageBridge,
   PlusEntity,
   PlusEntityPatch,
   PlusHost,
@@ -57,6 +58,31 @@ export {
   resolveEntityTitle,
   worldGraphLoopExtension,
 } from './extensions/worldGraphLoop.ts'
+export type {
+  CreateCustomLayerInput,
+  CustomFieldDefinition,
+  CustomFieldType,
+  CustomLayerExportEnvelope,
+  CustomLayerLocationMode,
+  CustomLayerRecord,
+  CustomLayerRevisionSnapshot,
+  CustomLayerSchemaController,
+  CustomLayerSchemaDefinition,
+  FieldValidationIssue,
+  MigrationResult,
+  SchemaMigrationOp,
+  SchemaMigrationPlan,
+  UpsertRecordInput,
+  ValidationResult,
+} from './extensions/customLayersSchema.ts'
+export {
+  CUSTOM_LAYERS_SERVICE_ID,
+  CUSTOM_LAYER_BUNDLE_FORMAT,
+  RESERVED_OFFICIAL_LAYER_IDS,
+  createCustomLayerSchemaController,
+  customLayersSchemaExtension,
+  validateCustomRecord,
+} from './extensions/customLayersSchema.ts'
 
 /** Version of this package, read from package.json at build time. */
 export const PLUS_VERSION: string = packageJson.version
