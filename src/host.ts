@@ -125,6 +125,15 @@ export interface PlusWorldGraphBridge {
   provideService?: (serviceId: string, service: unknown) => (() => void) | void
 }
 
+export interface PlusCustomLayerStorageBridge {
+  /** Loads a previously persisted custom-layer export envelope (e.g. from local SQLite). */
+  loadBundle?: () => unknown
+  /** Persists the latest custom-layer export envelope back to Core local storage. */
+  saveBundle?: (bundle: unknown) => void
+  /** Optional hook allowing the host to receive a registered capability service. */
+  provideService?: (serviceId: string, service: unknown) => (() => void) | void
+}
+
 export interface PlusHost {
   /** Semver of the StarMap Core the extension is running inside. */
   readonly coreVersion: string
@@ -134,4 +143,6 @@ export interface PlusHost {
   log: (message: string) => void
   /** Optional World Graph bridge exposed by Core when V1.0+ loop capabilities are mounted. */
   readonly worldGraph?: PlusWorldGraphBridge
+  /** Optional local storage bridge exposed by Core for V1.1+ custom layers & schema migrations. */
+  readonly customLayers?: PlusCustomLayerStorageBridge
 }

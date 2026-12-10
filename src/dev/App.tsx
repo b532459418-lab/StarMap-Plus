@@ -1,12 +1,13 @@
 /**
  * Dev harness. Registers every Plus extension, lets you activate/dispose them,
- * and exercises the V1.0 Personal World Graph Multi-View Loop interactively.
+ * and exercises both the V1.0 World Graph Loop and V1.1+ Custom Layers & Schema Engine.
  * Not part of the library build.
  */
 
 import { useMemo, useRef, useState } from 'react'
 
 import type {
+  CustomLayerSchemaController,
   PlusDisposable,
   PlusHost,
   PlusLocale,
@@ -16,9 +17,11 @@ import type {
   WorldGraphLoopController,
 } from '../index.ts'
 import {
+  CUSTOM_LAYERS_SERVICE_ID,
   PLUS_VERSION,
   WORLD_GRAPH_LOOP_SERVICE_ID,
   createPlusRegistry,
+  customLayersSchemaExtension,
   helloExtension,
   worldGraphLoopExtension,
 } from '../index.ts'
@@ -96,7 +99,7 @@ const DEMO_WORLD: PlusWorldSnapshot = {
 }
 
 const styles = {
-  page: { maxWidth: 920, margin: '0 auto', padding: '32px 16px' },
+  page: { maxWidth: 940, margin: '0 auto', padding: '32px 16px' },
   card: {
     background: 'var(--panel)',
     borderRadius: 12,
@@ -137,6 +140,7 @@ export function App() {
     const created = createPlusRegistry()
     created.register(helloExtension)
     created.register(worldGraphLoopExtension)
+    created.register(customLayersSchemaExtension)
     return created
   }, [])
 
@@ -144,6 +148,7 @@ export function App() {
   const [lines, setLines] = useState<string[]>([])
   const disposeRef = useRef<PlusDisposable | null>(null)
   const [controller, setController] = useState<WorldGraphLoopController | null>(null)
+  const [customController, setCustomController] = useState<CustomLayerSchemaController | null>(null)
   const [active, setActive] = useState(false)
   const [view, setView] = useState<PlusViewMode>('map')
   const [viewerRole, setViewerRole] = useState<PlusShareViewerRole>('owner')
@@ -170,6 +175,16 @@ export function App() {
           }
         },
       },
+      customLayers: {
+        provideService: (serviceId, service) => {
+          if (serviceId === CUSTOM_LAYERS_SERVICE_ID) {
+            setCustomController(service as CustomLayerSchemaController)
+          }
+          return () => {
+            setCustomController(null)
+          }
+        },
+      },
     }),
     [locale],
   )
@@ -189,6 +204,7 @@ export function App() {
   }
 
   const activeController = active ? controller : null
+  const activeCustom = active ? customController : null
   const shareBundle = activeController
     ? activeController.buildShareBundle({
         viewerRole,
@@ -201,6 +217,46 @@ export function App() {
         viewer: { viewerRole, maxPrecision: viewerRole === 'owner' ? 'exact' : 'city' },
       })
     : []
+
+  const seedCoffeeDemo = () => {
+    if (!activeCustom || activeCustom.getLayer('custom.specialty_coffee')) return
+    activeCustom.createLayer({
+      id: 'custom.specialty_coffee',
+      name: { default: 'Specialty Coffee', zh: '精品咖啡烘焙图谱', en: 'Specialty Coffee' },
+      locationMode: 'required',
+      strictFields: true,
+      fields: [
+        { key: 'roast', label: { default: 'Roast', zh: '烘焙度' }, type: 'enum', required: true, options: ['light', 'medium', 'dark'] },
+        { key: 'score', label: { default: 'Score', zh: '评分' }, type: 'rating', required: true, min: 1, max: 5, step: 0.5 },
+      ],
+    })
+    activeCustom.upsertRecord({
+      id: 'rec:rek',
+      layerId: 'custom.specialty_coffee',
+      title: 'Reykjavik Roasters',
+      location: { lat: 64.1436, lng: -21.9288 },
+      values: { roast: 'light', score: 4.5 },
+    })
+    setTick((n) => n + 1)
+  }
+
+  const migrateCoffeeV2 = () => {
+    if (!activeCustom) return
+    activeCustom.migrateLayer('custom.specialty_coffee', {
+      note: 'Rename roast -> roastLevel & remap light -> nordic_light',
+      operations: [
+        { op: 'rename_field', fromKey: 'roast', toKey: 'roastLevel' },
+        { op: 'update_field', key: 'roastLevel', patch: { options: ['nordic_light', 'medium', 'dark'] }, valueMap: { light: 'nordic_light' } },
+      ],
+    })
+    setTick((n) => n + 1)
+  }
+
+  const restoreCoffeeV1 = () => {
+    if (!activeCustom) return
+    activeCustom.restoreSchemaVersion('custom.specialty_coffee', 1)
+    setTick((n) => n + 1)
+  }
 
   return (
     <main style={styles.page} data-tick={tick}>
@@ -309,6 +365,26 @@ export function App() {
               null,
               2,
             )}
+          </pre>
+        </section>
+      )}
+
+      {activeCustom && (
+        <section style={styles.card} aria-label="custom layers schema">
+          <h2 style={{ marginTop: 0 }}>V1.1+ Custom Layers &amp; Schema Engine</h2>
+          <div style={{ marginBottom: 12 }}>
+            <button type="button" style={styles.button} onClick={seedCoffeeDemo}>
+              1. Create Coffee Layer v1
+            </button>
+            <button type="button" style={styles.button} onClick={migrateCoffeeV2}>
+              2. Migrate v1 → v2
+            </button>
+            <button type="button" style={styles.button} onClick={restoreCoffeeV1}>
+              3. Restore v1
+            </button>
+          </div>
+          <pre style={styles.log}>
+            {JSON.stringify(activeCustom.exportBundle(), null, 2)}
           </pre>
         </section>
       )}
