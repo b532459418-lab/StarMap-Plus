@@ -83,6 +83,27 @@ export {
   customLayersSchemaExtension,
   validateCustomRecord,
 } from './extensions/customLayersSchema.ts'
+export type {
+  BrandingNeed,
+  CommercialInquiryInput,
+  CommercialInquiryResult,
+  CommercialInquirySubmission,
+  CommercialInquiryValidationIssue,
+  DeliveryAudience,
+  DeliveryModel,
+  LicensingCaseAssessment,
+  LicensingCaseKind,
+  LicensingUseCaseFlags,
+  SupportNeed,
+} from './commercial/inquiry.ts'
+export {
+  COMMERCIAL_INQUIRY_FORMAT,
+  COMMERCIAL_ISSUES_BASE_URL,
+  LICENSING_CASE_GUIDE,
+  classifyCommercialScenario,
+  createCommercialInquirySubmission,
+  validateCommercialInquiry,
+} from './commercial/inquiry.ts'
 
 /** Version of this package, read from package.json at build time. */
 export const PLUS_VERSION: string = packageJson.version
