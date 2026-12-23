@@ -4,7 +4,7 @@
 
 [StarMap](https://github.com/b532459418-lab/StarMap)（开源、本地优先的个人世界图谱与 3D 世界地图）的源码可见高级能力层。
 
-StarMap 产品线分三层，Plus 是中间那层：
+StarMap Plus 提供可选的本地扩展，与 Core 和 Cloud 分别维护。
 
 | 版本 | 许可 | 仓库 |
 | --- | --- | --- |
@@ -12,21 +12,17 @@ StarMap 产品线分三层，Plus 是中间那层：
 | **StarMap Plus**（本仓库） | [PolyForm Perimeter 1.0.1](LICENSE.md) + [商业许可](COMMERCIAL.md) | [b532459418-lab/StarMap-Plus](https://github.com/b532459418-lab/StarMap-Plus) |
 | **StarMap Cloud** | 私有 | 不公开 |
 
-Core 本身就是完整产品。Plus 加的是“更省事、更智能”的部分，仍然在用户本机运行；联网服务放在 Cloud。
+Core 提供本地编辑和资料交换。Plus 扩展在用户设备上运行。托管服务与账号订阅归 StarMap Cloud。
 
 ## 当前状态
 
-`0.1.0` 是一个**能跑的骨架**：扩展模型、注册表、一个占位扩展、测试、开发预览页和全部法律文件。它还没有产品功能，也还不依赖 StarMap Core：Core 的 World Graph Core Model RFC 尚未定稿，所以 Plus 目前只通过 `src/host.ts` 里很小的 `PlusHost` 接口与 Core 对话。等 Core 发布 `@starmap/core`，这个接口会换成真正的 Adapter 与 Layer API。
+当前包版本为 `0.1.0`。[公开入口](src/index.ts)导出扩展注册表和控制器。开发预览页使用示例数据和模拟宿主。
 
-## 以后会放在这里的能力
+- [World Graph Loop](src/extensions/worldGraphLoop.ts) 处理本地快照中的实体和关系。
+- [自定义图层与结构](src/extensions/customLayersSchema.ts) 提供扩展记录校验、结构变更和导出。
+- [商业合作申请](src/commercial/inquiry.ts) 根据使用场景分类并生成待评估的申请，生成申请不会授予许可。
 
-- **高级本地 AI**：例如把一批照片自动整理成一段 Journey，自动识别地点、人物、事件。
-- **跨图层智能**：把旅行、电影、音乐、地点、人物关联起来。
-- **语义搜索**与基于 embedding 的检索。
-- **AI 推荐**：下一批想去的地方。
-- **高级可视化**：Story Mode、时间线影片、年度地图自动生成、图谱可视化。
-
-**不会**放在这里的：用户不注册、不联网就该能在本地完成个人世界图谱的任何能力，这些进 Core（MIT）。账号、同步、分享、托管进 Cloud。
+宿主通过 [PlusHost](src/host.ts) 对接。开发预览只能验证扩展接口，正式客户端集成状态需查看对应版本。Cloud 订阅单独管理。
 
 ## 快速开始
 
@@ -39,7 +35,7 @@ npm ci
 npm run dev
 ```
 
-打开 `http://127.0.0.1:5175/`。开发预览页会列出已注册的扩展，并可以对着一个假的 host 激活它们，用来验证生命周期。
+打开 `http://127.0.0.1:5175/`，可用示例宿主试用已注册的扩展或预览商业合作申请。
 
 ```powershell
 npm run lint
@@ -54,7 +50,8 @@ npm run build      # 库构建，输出到 dist/starmap-plus.js
 | `src/host.ts` | `PlusHost`：Core 暴露给 Plus 的接口，RFC 定稿前刻意保持很小。 |
 | `src/extension.ts` | `PlusExtension`、能力名称与 `definePlusExtension()`。 |
 | `src/registry.ts` | `createPlusRegistry()`：注册、列出、查找、激活扩展，并按逆序释放。 |
-| `src/extensions/` | 扩展。`hello.ts` 是验证生命周期的占位扩展。 |
+| `src/extensions/` | World Graph Loop、自定义图层与结构、`hello.ts` 生命周期示例。 |
+| `src/commercial/` | 校验商业合作信息、判断场景和生成申请。 |
 | `src/index.ts` | `@starmap/plus` 包的公开入口。 |
 | `src/dev/` | React 开发预览页，不进入库构建。 |
 | `src/**/*.test.ts` | 测试，直接用 `node --test` 运行。 |
