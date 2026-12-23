@@ -5,7 +5,7 @@
 Source-available advanced features for [StarMap](https://github.com/b532459418-lab/StarMap),
 the open-source, local-first personal world graph and 3D world atlas.
 
-StarMap Plus is the middle tier of the StarMap product line:
+StarMap Plus provides optional local extensions for StarMap Core.
 
 | Edition | License | Repository |
 | --- | --- | --- |
@@ -13,33 +13,24 @@ StarMap Plus is the middle tier of the StarMap product line:
 | **StarMap Plus** (this repository) | [PolyForm Perimeter 1.0.1](LICENSE.md) + [commercial license](COMMERCIAL.md) | [b532459418-lab/StarMap-Plus](https://github.com/b532459418-lab/StarMap-Plus) |
 | **StarMap Cloud** | Proprietary | Private |
 
-Core is a complete product on its own. Plus adds the parts that make it *more
-convenient and more intelligent*, still running locally on the user's machine.
-Network services live in Cloud.
+Local editing and data exchange belong to Core. Plus extensions run on the user’s machine. StarMap Cloud handles hosted services and subscriptions separately.
 
 ## Status
 
-`0.1.0` is a **runnable skeleton**. It contains the extension model, a
-registry, one placeholder extension, tests, a dev harness, and the legal
-files. It does not yet contain product features, and it does not yet depend on
-StarMap Core: the World Graph Core Model RFC in Core is not final, so Plus
-talks to Core only through the small `PlusHost` interface in `src/host.ts`.
-When Core publishes `@starmap/core`, that interface will be replaced by the
-real adapter and layer APIs.
+The package version is `0.1.0`. This checkout exposes its extension registry
+and controllers through [src/index.ts](src/index.ts). The development page
+runs them against a sample host and sample records.
 
-## What will live here
+- [World Graph Loop](src/extensions/worldGraphLoop.ts) works with a local
+  snapshot of related entities.
+- [Custom Layers & Schema](src/extensions/customLayersSchema.ts) validates
+  records and handles schema changes and exports for the extension.
+- [Commercial inquiries](src/commercial/inquiry.ts) classify a proposed use
+  and prepare a request for review. Generating a request grants no rights.
 
-- **Advanced local AI**, for example turning a folder of photos into a
-  journey, or recognizing places, people, and events automatically.
-- **Cross-layer intelligence** across travel, film, music, places, and people.
-- **Semantic search** and embedding-based retrieval.
-- **AI recommendations** for the next places to go.
-- **Advanced visualization**: story mode, timeline movies, generated yearly
-  maps, graph visualization.
-
-What will *not* live here: anything a user needs to complete their personal
-world graph locally without an account or network. That goes to Core under
-MIT. Accounts, sync, sharing, and hosting go to Cloud.
+The integration surface is [PlusHost](src/host.ts). The development page
+illustrates the extension APIs. It does not demonstrate integration with a
+released client or provide a Cloud subscription.
 
 ## Quick start
 
@@ -52,9 +43,8 @@ npm ci
 npm run dev
 ```
 
-Open `http://127.0.0.1:5175/`. The dev harness lists the registered
-extensions and lets you activate them against a fake host so you can see the
-lifecycle work.
+Open `http://127.0.0.1:5175/` to try the registered extensions with the
+sample host or preview a commercial inquiry.
 
 ```powershell
 npm run lint
@@ -69,7 +59,8 @@ npm run build      # library build to dist/starmap-plus.js
 | `src/host.ts` | `PlusHost`: the surface Core exposes to Plus. Intentionally tiny until the RFC is final. |
 | `src/extension.ts` | `PlusExtension`, capability names, and `definePlusExtension()`. |
 | `src/registry.ts` | `createPlusRegistry()`: register, list, look up, and activate extensions with ordered disposal. |
-| `src/extensions/` | Extensions. `hello.ts` is a placeholder that proves the lifecycle. |
+| `src/extensions/` | World Graph Loop, Custom Layers & Schema and the `hello.ts` lifecycle example. |
+| `src/commercial/` | Inquiry validation, scenario classification and request preparation. |
 | `src/index.ts` | Public entry of the `@starmap/plus` package. |
 | `src/dev/` | React dev harness. Not part of the library build. |
 | `src/**/*.test.ts` | Tests, run by plain `node --test`. |
